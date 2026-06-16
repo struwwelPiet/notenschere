@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Snipper pro Chor</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app">
+        <div class="sidebar">
+            <div class="inputs">
+                <div class="input-group">
+                    <label for="fileInput">Chorpartitur (PDF) öffnen</label>
+                    <input type="file" id="fileInput" accept="application/pdf" />
+                </div>
+                
+                <div class="input-group">
+                    <label for="padding">Seitenränder (px):</label>
+                    <input type="number" name="padding" id="padding" min="0" value="32">
+                </div>
+                
+                <div class="input-group">
+                    <label for="gap">Abstand zwischen Zeilen (px):</label>
+                    <input type="number" name="gap" id="gap" min="0" value="24">
+                </div>
+                
+                <button id="exportPdf">Stimme als PDF exportieren</button>
+            </div>
+        
+            <div class="snippetcontainer">
+                <h3>Deine Auszüge</h3>
+                <div id="snippets"></div>
+            </div>
+        </div>
+        
+        <div id="viewer"></div>
+    </div>
+
+    <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    </script>
+
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
